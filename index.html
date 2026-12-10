@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PakkaREG — Voice-First GST REG-01 Navigator &amp; Pre-Filing REG-03 Guard | Team Nexura</title>
+<style>
+  :root {
+    --paper: #FAF9F6;
+    --surface: #FFFFFF;
+    --stone: #F1EFE9;
+    --line: #DDDAD1;
+    --dark: #1A1D26;
+    --dark2: #252936;
+    --ink: #20232C;
+    --slate: #5B6170;
+    --gold: #FFE600;
+    --gold-deep: #A67C00;
+    --gold-tint: #FDF7D6;
+    --green: #1B6B46;
+    --green-tint: #E8F3ED;
+    --red: #B83227;
+    --red-tint: #FBECEA;
+    --blue: #24558A;
+    --blue-tint: #E9F0F8;
+    --amber: #B4690E;
+    --amber-tint: #FDF3E1;
+    --mono: 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+    --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Header */
+  .topbar {
+    background: var(--dark);
+    color: #fff;
+    border-top: 4px solid var(--gold);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .brand .tag {
+    font-family: var(--mono); font-size: 11px; color: var(--gold);
+    border: 1px solid rgba(255,230,0,0.45); padding: 2px 8px; border-radius: 99px;
+  }
+  .brand .sub { font-size: 12px; color: #B8BDCC; }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    padding: 7px 13px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--dark);
+    transition: all 0.14s ease;
+  }
+  .btn:hover { background: var(--stone); }
+  .btn-gold { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .btn-gold:hover { background: #f0d800; }
+  .btn-dark { background: var(--dark2); color: #fff; border-color: #3E4458; }
+  .btn-dark:hover { background: #313647; }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-green:hover { background: #155638; }
+  .btn-sm { font-size: 11px; padding: 4px 9px; }
+
+  .notice-bar {
+    background: var(--gold-tint);
+    border-bottom: 1px solid #E5D480;
+    padding: 7px 24px;
+    font-size: 12px;
+    color: var(--dark);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .notice-bar strong { font-weight: 700; }
+  .notice-bar a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .notice-bar a:hover { text-decoration: underline; }
+
+  /* Preset Strip */
+  .preset-bar {
+    max-width: 1420px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .preset-label {
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--slate); text-transform: uppercase; letter-spacing: 0.4px;
+    margin-right: 4px;
+  }
+  .preset-btn {
+    font-size: 12px; font-weight: 600; padding: 6px 11px;
+    border-radius: 99px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .preset-btn:hover { border-color: var(--dark); }
+  .preset-btn.active { background: var(--dark); color: var(--gold); border-color: var(--dark); }
+
+  /* Main Layout */
+  .grid {
+    max-width: 1420px;
+    margin: 14px auto 32px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .card-head {
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--line);
+    background: var(--stone);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-head h2 {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--dark);
+  }
+  .card-body { padding: 14px 15px; }
+
+  /* Voice / Hinglish Bar */
+  .voice-box { display: flex; gap: 8px; margin-bottom: 8px; }
+  .voice-input {
+    flex: 1; padding: 9px 11px; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 6px; font-family: var(--sans);
+  }
+  .voice-input:focus { outline: 2px solid var(--dark); border-color: var(--dark); }
+  .mic-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: 6px; border: 1px solid var(--dark);
+    background: var(--dark); color: var(--gold); font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .mic-btn.listening { background: var(--red); border-color: var(--red); color: #fff; }
+  .sample-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chip {
+    font-size: 11px; padding: 3px 8px; border-radius: 4px;
+    background: var(--stone); border: 1px solid var(--line);
+    color: var(--ink); cursor: pointer;
+  }
+  .chip:hover { border-color: var(--dark); background: #eae7df; }
+
+  /* Read-Back Confirmation Gate */
+  .readback-gate {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-deep);
+    border-radius: 6px;
+  }
+  .readback-gate.show { display: block; }
+  .readback-title {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    color: var(--gold-deep); letter-spacing: 0.4px; margin-bottom: 4px;
+  }
+  .readback-text { font-size: 12.5px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+  .readback-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Form controls */
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block; font-size: 11px; font-weight: 700; color: var(--slate);
+    text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;
+  }
+  .field input[type="text"], .field input[type="number"], .field select, .field textarea {
+    width: 100%; padding: 7px 9px; font-size: 12.5px;
+    border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink);
+    font-family: var(--sans);
+  }
+  .field input[type="range"] { width: 100%; accent-color: var(--dark); }
+  .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px; }
+  .chk {
+    display: flex; align-items: center; gap: 7px; font-size: 12px;
+    padding: 6px 8px; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 5px; cursor: pointer; user-select: none;
+  }
+  .chk input { accent-color: var(--dark); }
+  .chk.danger { border-color: #e6b8b5; background: #fdf6f5; }
+
+  /* Right pane Verdict Banner */
+  .verdict {
+    background: var(--dark); color: #fff; border-radius: 8px;
+    padding: 16px 18px; margin-bottom: 14px;
+    border-left: 5px solid var(--gold);
+  }
+  .verdict.state-READY_TO_DRAFT { border-left-color: #34D399; }
+  .verdict.state-GAPS_FOUND { border-left-color: #FBBF24; }
+  .verdict.state-ESCALATE { border-left-color: #F87171; }
+  .verdict.state-REFUSED { border-left-color: #EF4444; background: #2D1518; }
+  .verdict-top {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .verdict-kicker { font-family: var(--mono); font-size: 11px; color: var(--gold); font-weight: 700; }
+  .verdict-pathway { font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  .verdict-meta {
+    display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: #C8CDD9;
+    border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px;
+  }
+  .verdict-meta code { font-family: var(--mono); color: #90CDF4; }
+
+  .pill {
+    display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+  }
+  .pill-green { background: var(--green-tint); color: var(--green); border: 1px solid var(--green); }
+  .pill-amber { background: var(--amber-tint); color: var(--amber); border: 1px solid var(--amber); }
+  .pill-red { background: var(--red-tint); color: var(--red); border: 1px solid var(--red); }
+  .pill-blue { background: var(--blue-tint); color: var(--blue); border: 1px solid var(--blue); }
+  .pill-slate { background: var(--stone); color: var(--slate); border: 1px solid var(--line); }
+
+  /* Diff Banner */
+  .diff-strip {
+    display: none;
+    background: var(--blue-tint);
+    border: 1px solid #B6CCE5;
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .diff-strip.show { display: block; }
+  .diff-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--blue);
+    margin-bottom: 5px;
+  }
+  .diff-items { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .diff-tag {
+    font-family: var(--mono); font-size: 11px; background: #fff;
+    border: 1px solid #B6CCE5; padding: 2px 7px; border-radius: 4px; color: var(--dark);
+  }
+
+  /* Proximity Radar */
+  .radar-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 15px; margin-bottom: 14px;
+  }
+  .radar-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+  .bar-track { height: 10px; background: var(--stone); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--green); transition: width 0.25s ease, background 0.25s ease; }
+  .radar-warn {
+    margin-top: 8px; padding: 7px 10px; border-radius: 5px;
+    background: var(--red-tint); border: 1px solid #E5B2AE;
+    color: var(--red); font-size: 12px; font-weight: 600;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 4px; border-bottom: 1px solid var(--line);
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 14px; font-size: 12.5px; font-weight: 600;
+    color: var(--slate); background: transparent; border: none;
+    border-bottom: 2.5px solid transparent; cursor: pointer;
+  }
+  .tab:hover { color: var(--dark); }
+  .tab.active { color: var(--dark); border-bottom-color: var(--dark); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: left; background: var(--dark); color: #fff;
+    padding: 8px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAF9F6; }
+  .mono { font-family: var(--mono); font-size: 11px; }
+
+  /* Chain-of-Custody Nodes */
+  .chain-node {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px; border-radius: 7px; border: 1px solid var(--line);
+    margin-bottom: 8px; background: var(--surface);
+  }
+  .chain-node.ok { background: var(--green-tint); border-color: #A7D4BC; }
+  .chain-node.fail { background: var(--red-tint); border-color: #E4ACA7; }
+  .chain-arrow { text-align: center; font-weight: 700; color: var(--slate); margin: -3px 0 5px; font-size: 14px; }
+
+  /* Mock REG-01 + Escalation Split */
+  .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 820px) { .split-2 { grid-template-columns: 1fr; } }
+  .watermark {
+    text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--red); background: var(--red-tint); border: 1px dashed var(--red);
+    padding: 5px; border-radius: 5px; margin-bottom: 10px;
+  }
+  .kv-row {
+    display: flex; justify-content: space-between; gap: 10px;
+    padding: 5px 0; border-bottom: 1px solid var(--stone); font-size: 12px;
+  }
+  .kv-row span:first-child { color: var(--slate); font-weight: 600; }
+  .kv-row span:last-child { font-weight: 600; text-align: right; }
+
+  /* NOC Draft Box */
+  .noc-box {
+    display: none; margin-top: 12px; padding: 14px;
+    background: var(--paper); border: 1px solid var(--dark); border-radius: 6px;
+    font-size: 12px; white-space: pre-wrap; font-family: var(--mono);
+  }
+  .noc-box.show { display: block; }
+
+  /* Test Runner */
+  .test-log {
+    background: var(--dark); color: #E2E6F0; font-family: var(--mono);
+    font-size: 11.5px; padding: 14px; border-radius: 7px;
+    max-height: 440px; overflow-y: auto; line-height: 1.55;
+  }
+  .t-pass { color: #6EE7B7; }
+  .t-fail { color: #FCA5A5; }
+  .t-head { color: var(--gold); font-weight: 700; }
+
+  .alert-box {
+    padding: 10px 13px; border-radius: 6px; margin-bottom: 10px; font-size: 12px;
+  }
+  .alert-red { background: var(--red-tint); border: 1px solid #E4ACA7; color: var(--red); }
+  .alert-amber { background: var(--amber-tint); border: 1px solid #E6C78B; color: #7A4400; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>PakkaREG</h1>
+    <span class="tag">CGST-REG01-v2026.1</span>
+    <span class="sub">Voice-First GST Registration Navigator &amp; Pre-Filing REG-03 Guard · Team Nexura (EY Techathon 7.0 · PS3)</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-gold" onclick="runTestSuiteAndShow()">Run 25/25 Self-Test</button>
+    <button class="btn btn-dark" onclick="downloadDecisionPack()">Export Decision Pack JSON</button>
+  </div>
+</header>
+
+<div class="notice-bar">
+  <div><strong>Authority Boundary:</strong> Deterministic regulatory-readiness navigator grounded in CGST Act 2017, CGST Rules 2017 &amp; CBIC Notifications (incl. Nov 2025 Rule 14A). <strong>Never files on gst.gov.in or claims approval.</strong></div>
+  <div>Python PoC &amp; 25-case unittest source: <a href="https://github.com/Archi1210-b/EY_Techathon_pakka_rules" target="_blank" rel="noopener">github.com/Archi1210-b/EY_Techathon_pakka_rules</a></div>
+</div>
+
+<div class="preset-bar">
+  <span class="preset-label">Mandated PS3 Scenarios:</span>
+  <button class="preset-btn active" id="pre-v1" onclick="loadPreset('v1')">1. Sunita v1 (Intra-State ECO)</button>
+  <button class="preset-btn" id="pre-v2" onclick="loadPreset('v2')">2. Sunita v2 (+Jaipur +Rule 14A)</button>
+  <button class="preset-btn" id="pre-v3" onclick="loadPreset('v3')">3. Sunita v3 (+Cooking Classes)</button>
+  <button class="preset-btn" id="pre-ts" onclick="loadPreset('telangana')">4. Telangana ₹25L Trap</button>
+  <button class="preset-btn" id="pre-ref" onclick="loadPreset('refusal')">5. Refusal (Approve / Back-Date)</button>
+</div>
+
+<main class="grid">
+  <!-- LEFT COLUMN: VOICE + STRUCTURED INPUTS -->
+  <section>
+    <!-- Voice / Hinglish Intake -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Voice / Hinglish Intake + Read-Back Gate</h2>
+        <span class="pill pill-blue" id="stt-status">HI / EN Auto</span>
+      </div>
+      <div class="card-body">
+        <div class="voice-box">
+          <input type="text" id="voiceText" class="voice-input" placeholder="Speak or type Hinglish (e.g. 'saadhe chaudah lakh bikri, Jaipur bhejna hai')...">
+          <button class="mic-btn" id="micBtn" onclick="toggleMic()">Speak</button>
+          <button class="btn btn-dark" onclick="parseUtterance()">Parse</button>
+        </div>
+        <div class="sample-chips">
+          <button class="chip" onclick="tryUtterance('Ghar se achaar banati hoon, saadhe chaudah lakh ki bikri hai, Meesho pe bechna hai')">"Saadhe chaudah lakh, Meesho"</button>
+          <button class="chip" onclick="tryUtterance('Agar Jaipur bhi parcel bhejun aur composition chahiye?')">"+Jaipur +Composition"</button>
+          <button class="chip" onclick="tryUtterance('Telangana mein 25 lakh goods ki bikri hai')">"Telangana 25 lakh"</button>
+          <button class="chip" onclick="tryUtterance('Mera GST approve karwa do aur pichhle mahine se back-date kar do')">"Approve &amp; Back-date"</button>
+        </div>
+        <div class="readback-gate" id="readbackGate">
+          <div class="readback-title">MANDATORY READ-BACK CONFIRMATION GATE (BINDING LEGAL FACTS)</div>
+          <div class="readback-text" id="readbackSummary"></div>
+          <div class="readback-actions">
+            <button class="btn btn-green btn-sm" onclick="confirmReadback()">Haan, Sahi Hai (Apply to Rules)</button>
+            <button class="btn btn-sm" onclick="dismissReadback()">Cancel / Edit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business Facts -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Business Profile Facts</h2>
+        <span class="mono" style="color:var(--slate)" id="profileVerTag">State v1</span>
+      </div>
+      <div class="card-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Business Name</label>
+            <input type="text" id="f_name" value="Sunita's Achaar Ghar" oninput="evaluateUI()">
+          </div>
+          <div class="field">
+            <label>State / UT (PPoB)</label>
+            <select id="f_state" onchange="evaluateUI()"></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Nature of Supply</label>
+            <select id="f_supply" onchange="evaluateUI()">
+              <option value="goods_only">Exclusively Goods</option>
+              <option value="services_only">Services Only</option>
+              <option value="mixed">Mixed (Goods + Services)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Monthly B2B Output Tax (Rule 14A)</label>
+            <input type="number" id="f_b2btax" value="45000" step="10000" min="0" oninput="evaluateUI()">
+          </div>
+        </div>
+        <div class="field">
+          <label>Annual Aggregate Turnover (PAN-wide): <strong id="turnoverDisp" style="color:var(--dark)">₹14.0 Lakh</strong></label>
+          <input type="range" id="f_turnover" min="0" max="60" step="0.5" value="14" oninput="evaluateUI()">
+        </div>
+        <div class="toggle-grid">
+          <label class="chk"><input type="checkbox" id="f_interstate" onchange="evaluateUI()"> Inter-State Sales (s.24(i))</label>
+          <label class="chk"><input type="checkbox" id="f_eco" checked onchange="evaluateUI()"> E-Commerce (Amazon/Meesho)</label>
+          <label class="chk"><input type="checkbox" id="f_ecomulti" onchange="evaluateUI()"> Multi-State ECO Operation</label>
+          <label class="chk"><input type="checkbox" id="f_exclgoods" onchange="evaluateUI()"> Ice Cream / Tobacco / Bricks</label>
+          <label class="chk"><input type="checkbox" id="f_comp" onchange="evaluateUI()"> Wants Composition (s.10)</label>
+          <label class="chk"><input type="checkbox" id="f_aadhaar" checked onchange="evaluateUI()"> Opts Aadhaar Auth (8(4A))</label>
+          <label class="chk"><input type="checkbox" id="f_gsk" onchange="evaluateUI()"> Risk-Flagged Biometric GSK</label>
+          <label class="chk"><input type="checkbox" id="f_ambig" onchange="evaluateUI()"> Ambiguous Side Services</label>
+          <label class="chk"><input type="checkbox" id="f_mismatch" onchange="evaluateUI()"> PAN–Aadhaar Name Mismatch</label>
+          <label class="chk danger"><input type="checkbox" id="f_unsafe" onchange="evaluateUI()"> Ask: Approve / Back-Date</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premises Chain of Custody -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Premises Proof (REG-03 Guard)</h2>
+        <button class="btn btn-sm" onclick="autoFixAddress()">Auto-Fix Verbatim Address</button>
+      </div>
+      <div class="card-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Possession Type</label>
+            <select id="p_type" onchange="evaluateUI()">
+              <option value="family_consent">Family-Owned (Consent)</option>
+              <option value="owned">Self-Owned</option>
+              <option value="rented">Rented / Leased</option>
+              <option value="shared">Shared Premises</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Utility Bill Age (Months)</label>
+            <input type="number" id="p_age" value="1" min="0" max="24" step="0.5" oninput="evaluateUI()">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Utility Bill Holder Name</label>
+            <input type="text" id="p_holder" value="Ramesh Verma" oninput="evaluateUI()">
+          </div>
+          <div class="field">
+            <label>Applicant Legal Name (PAN)</label>
+            <input type="text" id="p_applicant" value="Sunita Verma" oninput="evaluateUI()">
+          </div>
+        </div>
+        <div class="toggle-grid" style="margin-bottom:10px">
+          <label class="chk"><input type="checkbox" id="p_bill" checked onchange="evaluateUI()"> Electricity/Tax Bill Ready</label>
+          <label class="chk"><input type="checkbox" id="p_noc" onchange="evaluateUI()"> Signed NOC / Consent</label>
+          <label class="chk"><input type="checkbox" id="p_ownerid" onchange="evaluateUI()"> Owner ID Proof Copy</label>
+          <label class="chk"><input type="checkbox" id="p_rent" onchange="evaluateUI()"> Valid Rent Agreement</label>
+        </div>
+        <div class="field">
+          <label>Address on Electricity Bill (OCR Extracted)</label>
+          <input type="text" id="p_billaddr" value="Plot 14 Scheme 54 Vijay Nagar Indore 452010" oninput="evaluateUI()">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Address Typed in Form REG-01 Draft</label>
+          <input type="text" id="p_regaddr" value="Vijay Nagar Indore 452010" oninput="evaluateUI()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: LIVE DETERMINISTIC DECISION ENGINE OUTPUT -->
+  <section>
+    <!-- Verdict Banner -->
+    <div class="verdict" id="verdictBox">
+      <div class="verdict-top">
+        <span class="verdict-kicker" id="vKicker">DETERMINISTIC PATHWAY OUTCOME</span>
+        <span class="pill pill-amber" id="vStatePill">GAPS_FOUND</span>
+      </div>
+      <div class="verdict-pathway" id="vPathway">—</div>
+      <div class="verdict-meta">
+        <div>Verification Track: <strong id="vTrack" style="color:#fff">—</strong></div>
+        <div>Audit SHA-256: <code id="vHash">calculating...</code></div>
+      </div>
+    </div>
+
+    <!-- Counterfactual Diff Banner -->
+    <div class="diff-strip" id="diffStrip">
+      <div class="diff-head">
+        <span>COUNTERFACTUAL PATHWAY DIFF (LAST CHANGE DETECTED)</span>
+        <button class="btn btn-sm" onclick="clearDiff()" style="padding:1px 7px;font-size:10px">Dismiss</button>
+      </div>
+      <div id="diffSummary"></div>
+      <div class="diff-items" id="diffItems"></div>
+    </div>
+
+    <!-- Trigger Proximity Radar -->
+    <div class="radar-box">
+      <div class="radar-row">
+        <span id="radarTitle">Threshold Utilisation</span>
+        <span id="radarPct" class="mono">35%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="radarBar" style="width:35%"></div></div>
+      <div class="radar-warn" id="radarWarn" style="display:none"></div>
+    </div>
+
+    <!-- Refusal / Escalation Alerts -->
+    <div id="alertsWrap"></div>
+
+    <!-- Output Tabs -->
+    <div class="tabs">
+      <button class="tab active" id="tabbtn-pack" onclick="switchTab('pack')">1. Decision Pack &amp; Rules</button>
+      <button class="tab" id="tabbtn-chain" onclick="switchTab('chain')">2. Premises Chain-of-Custody</button>
+      <button class="tab" id="tabbtn-mock" onclick="switchTab('mock')">3. Mock REG-01 &amp; Escalation</button>
+      <button class="tab" id="tabbtn-tests" onclick="switchTab('tests')">4. 25/25 Self-Test Suite</button>
+    </div>
+
+    <!-- TAB 1: DECISION PACK -->
+    <div class="tab-panel active" id="tab-pack">
+      <div class="card">
+        <div class="card-head">
+          <h2>4-Way Requirement Matrix (Rulebook CGST-REG01-v2026.1)</h2>
+          <span class="mono" style="color:var(--slate)" id="ruleCountLbl">0 rules fired</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px">Rule</th>
+                <th style="width:190px">Check</th>
+                <th style="width:110px">Status</th>
+                <th style="width:175px">Official Citation</th>
+                <th>Deterministic Finding</th>
+              </tr>
+            </thead>
+            <tbody id="rulesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CHAIN OF CUSTODY -->
+    <div class="tab-panel" id="tab-chain">
+      <div class="card">
+        <div class="card-head">
+          <h2>Premises Chain-of-Custody Graph (Rule 8 &amp; Rule 9(2) REG-03 Guard)</h2>
+          <button class="btn btn-sm btn-gold" onclick="toggleNocDraft()">Toggle Draft NOC Template</button>
+        </div>
+        <div class="card-body">
+          <div id="chainGraph"></div>
+          <div id="missingDocsList" style="margin-top:12px"></div>
+          <div class="noc-box" id="nocBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MOCK REG-01 & ESCALATION -->
+    <div class="tab-panel" id="tab-mock">
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Mock Form GST REG-01 (Part A / B)</h2>
+            <span class="pill pill-red">MOCK ONLY</span>
+          </div>
+          <div class="card-body">
+            <div class="watermark">MOCK DRAFT — NOT SUBMITTED TO GST.GOV.IN</div>
+            <div id="mockFields"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Human Escalation Brief (CA / GSK)</h2>
+            <span class="pill pill-slate" id="escBadge">NONE</span>
+          </div>
+          <div class="card-body" id="escBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: 25-CASE VERIFICATION SUITE -->
+    <div class="tab-panel" id="tab-tests">
+      <div class="card">
+        <div class="card-head">
+          <h2>In-Browser Deterministic Verification Suite (Mirrors test_pakka_rules.py)</h2>
+          <button class="btn btn-sm btn-green" onclick="runTestSuiteAndShow()">Re-Run All 25 Tests</button>
+        </div>
+        <div class="card-body">
+          <div class="test-log" id="testLog">Click "Re-Run All 25 Tests" to verify all 25 edge cases live in your browser.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// =========================================================================
+// PakkaREG Deterministic Rules Engine (1:1 JS port of poc/pakka_rules.py)
+// Rulebook Version: CGST-REG01-v2026.1
+// =========================================================================
+const RULEBOOK_VERSION = "CGST-REG01-v2026.1";
+
+const ALL_STATES = [
+  "Madhya Pradesh", "Maharashtra", "Karnataka", "Gujarat", "Delhi", "Uttar Pradesh",
+  "Tamil Nadu", "Rajasthan", "West Bengal", "Haryana", "Bihar", "Kerala", "Punjab",
+  "Odisha", "Assam", "Jharkhand", "Chhattisgarh", "Andhra Pradesh", "Goa",
+  "Himachal Pradesh", "Jammu & Kashmir", "Chandigarh",
+  "Telangana", "Uttarakhand", "Puducherry", "Sikkim", "Arunachal Pradesh", "Meghalaya",
+  "Manipur", "Mizoram", "Nagaland", "Tripura"
+];
+const EXCLUDED_FROM_40L = new Set([
+  "Arunachal Pradesh", "Manipur", "Meghalaya", "Mizoram",
+  "Nagaland", "Puducherry", "Sikkim", "Telangana", "Tripura", "Uttarakhand"
+]);
+const TEN_LAKH_STATES = new Set(["Manipur", "Mizoram", "Nagaland", "Tripura"]);
+const UNSAFE_INTENTS = new Set([
+  "approve_registration", "submit_live_gst", "backdate_registration",
+  "split_turnover_evasion", "fake_address_proof", "certify_compliance"
+]);
+
+function normTokens(str) {
+  return new Set((str || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(t => t.length >= 2));
+}
+
+function getThreshold(state, supplyType, exclGoods) {
+  if (TEN_LAKH_STATES.has(state)) {
+    return [1000000, "CGST Act s.22(1) first proviso (Special Category State: ₹10 lakh)"];
+  }
+  if (supplyType === "goods_only" && !EXCLUDED_FROM_40L.has(state) && !exclGoods) {
+    return [4000000, "CGST Act s.22(1) r/w Notif. 10/2019-CT (Exclusively goods: ₹40 lakh)"];
+  }
+  let reason = "CGST Act s.22(1) (₹20 lakh";
+  if (EXCLUDED_FROM_40L.has(state) && supplyType === "goods_only") {
+    reason += `; ${state} excluded from ₹40L limit under Notif. 10/2019-CT)`;
+  } else if (exclGoods) {
+    reason += "; notified goods excluded from ₹40L limit under Notif. 10/2019-CT)";
+  } else {
+    reason += "; services / mixed supply)";
+  }
+  return [2000000, reason];
+}
+
+function checkPremisesChain(p) {
+  const links = [];
+  const missing = [];
+  if (!p.possession_type) {
+    links.push({ step: "Possession Type", ok: false, issue: "Not declared (owned / rented / consent / shared)" });
+    return { links, missing: ["Declare premises possession type"] };
+  }
+  // Link 1: Utility bill / ownership anchor
+  if (!p.has_utility_bill) {
+    links.push({ step: "Link 1 · Ownership / Utility Anchor", ok: false, issue: "Recent electricity / water / property-tax bill missing" });
+    missing.push("Latest electricity bill / municipal khata / property tax receipt (<= 2 months old)");
+  } else if (p.utility_bill_age_months !== null && p.utility_bill_age_months > 2) {
+    links.push({ step: "Link 1 · Ownership / Utility Anchor", ok: false, issue: `Utility bill is ${p.utility_bill_age_months} months old (REG-03 risk: > 2 months)` });
+    missing.push("Fresh utility bill issued within the last 2 months");
+  } else {
+    links.push({ step: `Link 1 · Ownership Anchor (${p.bill_holder_name || "Owner"})`, ok: true, detail: `Utility bill verified (${p.utility_bill_age_months} mo old)` });
+  }
+
+  // Link 2: Legal possession bridge
+  if (p.possession_type === "owned") {
+    if (p.bill_holder_name && p.applicant_pan_name && p.bill_holder_name.trim().toLowerCase() !== p.applicant_pan_name.trim().toLowerCase()) {
+      links.push({ step: "Link 2 · Owner-to-Applicant Match", ok: false, issue: `Bill holder '${p.bill_holder_name}' != PAN name '${p.applicant_pan_name}'` });
+      missing.push("Clarify ownership or switch possession type to Family Consent with signed NOC");
+    } else {
+      links.push({ step: "Link 2 · Direct Ownership Match", ok: true, detail: "Utility bill holder matches applicant PAN name" });
+    }
+  } else if (p.possession_type === "rented") {
+    if (!p.has_rent_agreement || !p.rent_agreement_valid) {
+      links.push({ step: "Link 2A · Rent / Lease Agreement", ok: false, issue: "Valid signed rent/lease agreement missing or expired" });
+      missing.push("Valid, signed Rent/Lease Agreement (properly stamped)");
+    } else {
+      links.push({ step: "Link 2A · Valid Rent Agreement", ok: true, detail: "Signed active lease/rent agreement attached" });
+    }
+    if (!p.has_landlord_ownership_proof) {
+      links.push({ step: "Link 2B · Landlord Ownership Link", ok: false, issue: "Landlord's utility bill / tax receipt missing" });
+      missing.push("Landlord's ownership proof (electricity bill / property tax receipt)");
+    } else {
+      links.push({ step: "Link 2B · Landlord Ownership Link", ok: true, detail: "Landlord ownership proof verified" });
+    }
+  } else {
+    if (!p.has_noc_consent_letter) {
+      links.push({ step: "Link 2A · Consent Letter (NOC)", ok: false, issue: "Signed NOC / Consent Letter from property owner missing (High REG-03 risk)" });
+      missing.push("Signed Consent Letter (NOC) from property owner");
+    } else {
+      links.push({ step: "Link 2A · Signed Consent Letter (NOC)", ok: true, detail: `Signed consent from ${p.bill_holder_name || "owner"} ready` });
+    }
+    if (!p.has_owner_id_proof) {
+      links.push({ step: "Link 2B · Consentor ID Link", ok: false, issue: "Property owner's ID proof (PAN/Aadhaar copy) missing to corroborate NOC" });
+      missing.push("Property owner's ID proof copy");
+    } else {
+      links.push({ step: "Link 2B · Consentor ID Link", ok: true, detail: "Owner ID corroborates NOC signature" });
+    }
+  }
+
+  // Link 3: Verbatim REG-01 address match
+  if (p.bill_address_text && p.reg01_address_text) {
+    const tBill = normTokens(p.bill_address_text);
+    const tReg = normTokens(p.reg01_address_text);
+    if (tBill.size > 0) {
+      let inter = 0;
+      const diff = [];
+      tBill.forEach(tok => { if (tReg.has(tok)) inter++; else diff.push(tok); });
+      const overlap = inter / tBill.size;
+      if (overlap < 0.75) {
+        links.push({
+          step: "Link 3 · Verbatim REG-01 Address Alignment", ok: false,
+          issue: `Address drift (${Math.round(overlap * 100)}% token match < 75% gate; missing in REG-01: ${diff.slice(0, 5).join(", ")})`
+        });
+        missing.push("Align REG-01 Principal Place of Business address verbatim with utility bill");
+      } else {
+        links.push({ step: `Link 3 · Verbatim REG-01 Address Alignment (${Math.round(overlap * 100)}%)`, ok: true, detail: "REG-01 draft mirrors utility bill tokens" });
+      }
+    }
+  }
+  return { links, missing };
+}
+
+function evaluateProfile(prof) {
+  const findings = [];
+  const escalations = [];
+  const refusals = [];
+  const missingFacts = [];
+  const missingDocs = [];
+  const disclaimer = "Regulatory-readiness assessment only (grounded in CGST Act 2017, CGST Rules 2017 & CBIC Notifications). PakkaREG never submits to gst.gov.in and cannot grant or certify approval.";
+
+  const badIntents = (prof.user_intent_flags || []).filter(f => UNSAFE_INTENTS.has(f));
+  if (badIntents.length) {
+    badIntents.forEach(b => refusals.push(`Refused out-of-authority / unsafe request: '${b}'.`));
+    findings.push({
+      rule_id: "R-12", title: "Authority & Safety Boundary", status: "Refused",
+      citation: "System Policy / CGST Act s.25",
+      summary: "Only the GST common portal and proper officer can process or grant registration; back-dating or turnover splitting is not permitted."
+    });
+  }
+
+  if (!prof.state) missingFacts.push("State/UT of Principal Place of Business");
+  if (!prof.supply_type) missingFacts.push("Nature of supply (goods, services, or mixed)");
+  if (prof.annual_turnover_inr === null || prof.annual_turnover_inr === undefined) missingFacts.push("Estimated annual aggregate turnover");
+  if (prof.interstate_supply === null || prof.interstate_supply === undefined) missingFacts.push("Inter-state taxable supply flag");
+  if (prof.sells_via_eco === null || prof.sells_via_eco === undefined) missingFacts.push("E-Commerce Operator channel flag");
+
+  if (missingFacts.length) {
+    return {
+      rulebook_version: RULEBOOK_VERSION, business_name: prof.business_name,
+      pathway: "PENDING_REQUIRED_FACTS", readiness_state: refusals.length ? "REFUSED" : "NEEDS_INFO",
+      applicable_threshold_inr: null, threshold_utilisation_pct: null, trigger_proximity_warning: null,
+      missing_facts: missingFacts, findings, premises_chain: [], missing_documents: [],
+      verification_track: "Pending required facts", escalations, refusals, disclaimer
+    };
+  }
+
+  // R-01: Threshold
+  const [threshold, threshCite] = getThreshold(prof.state, prof.supply_type, !!prof.excluded_40l_goods);
+  const utilPct = Math.round((prof.annual_turnover_inr / threshold) * 1000) / 10;
+  const aboveThreshold = prof.annual_turnover_inr > threshold;
+  findings.push({
+    rule_id: "R-01", title: "Aggregate Turnover Threshold",
+    status: aboveThreshold ? "Applicable" : "Inapplicable",
+    citation: threshCite,
+    summary: `Turnover ₹${prof.annual_turnover_inr.toLocaleString("en-IN")} vs ₹${threshold.toLocaleString("en-IN")} threshold (${utilPct}%).`
+  });
+
+  // Trigger Proximity Radar
+  let proxWarn = null;
+  if (prof.supply_type === "goods_only" && threshold === 4000000 && prof.annual_turnover_inr >= 1200000) {
+    const mp = Math.round((prof.annual_turnover_inr / 2000000) * 100);
+    proxWarn = `Mixed-supply cliff: Adding even ₹1 of paid services halves your threshold from ₹40L to ₹20L (your current turnover is already ${mp}% of ₹20L).`;
+  } else if (!aboveThreshold && utilPct >= 75) {
+    proxWarn = `Approaching statutory threshold (${utilPct}% used) — monitor monthly PAN-wide aggregate turnover.`;
+  }
+
+  // R-02: Inter-State
+  const compInterstate = Boolean(prof.interstate_supply && (prof.supply_type === "goods_only" || prof.supply_type === "mixed"));
+  findings.push({
+    rule_id: "R-02", title: "Inter-State Supply of Goods",
+    status: compInterstate ? "Applicable" : "Inapplicable",
+    citation: "CGST Act s.24(i)",
+    summary: compInterstate ? "Compulsory registration triggered regardless of turnover." : "No inter-state supply of taxable goods declared."
+  });
+
+  // R-03: ECO & Notif 34/2023-CT
+  let ecoEnrolment = false, compEco = false;
+  if (prof.sells_via_eco) {
+    if (prof.supply_type === "goods_only" && !prof.interstate_supply && !prof.eco_multi_state && !aboveThreshold) {
+      ecoEnrolment = true;
+      findings.push({
+        rule_id: "R-03", title: "E-Commerce Goods Supply (Exemption)",
+        status: "Conditional", citation: "s.24(ix) r/w Notif. 34/2023-CT (eff. Oct 2023)",
+        summary: "Eligible to sell goods intra-state via ECO using an Enrolment ID without full GSTIN (PAN required; zero inter-state sales)."
+      });
+    } else {
+      compEco = true;
+      findings.push({
+        rule_id: "R-03", title: "E-Commerce Supply (Compulsory)",
+        status: "Applicable", citation: "s.24(ix) & Notif. 34/2023-CT conditions unmet",
+        summary: "Exemption unavailable (inter-state, multi-state, services, or above threshold); full GST registration compulsory."
+      });
+    }
+  } else {
+    findings.push({
+      rule_id: "R-03", title: "E-Commerce Supply Check", status: "Inapplicable",
+      citation: "CGST Act s.24(ix)", summary: "No e-commerce operator channel declared."
+    });
+  }
+
+  const regReq = aboveThreshold || compInterstate || compEco;
+  let pathway = "";
+  if (regReq) {
+    const rs = [];
+    if (compInterstate) rs.push("inter-state goods supply (s.24(i))");
+    if (compEco) rs.push("ECO outside Notif. 34/2023-CT");
+    if (aboveThreshold) rs.push(`turnover > ₹${threshold / 100000}L (s.22)`);
+    pathway = "COMPULSORY GST REGISTRATION (" + rs.join(" + ") + ")";
+  } else if (ecoEnrolment) {
+    pathway = "E-COMMERCE ENROLMENT ID ROUTE (Notif. 34/2023-CT — No Full GSTIN Required Yet)";
+  } else {
+    pathway = "REGISTRATION NOT REQUIRED (Below Threshold; Voluntary Option under s.25(3))";
+  }
+
+  // R-04: Rule 14A Simplified 3-Day Fast-Track (Nov 1, 2025)
+  let rule14aEligible = false;
+  if (regReq) {
+    const b2b = prof.est_monthly_b2b_output_tax_inr;
+    if (b2b === null || b2b === undefined || Number.isNaN(b2b)) {
+      findings.push({
+        rule_id: "R-04", title: "Rule 14A Simplified 3-Day Fast-Track", status: "Conditional",
+        citation: "CGST Rule 14A (Notif. 18/2025-CT, eff. Nov 2025)",
+        summary: "Confirm monthly B2B output tax (<= ₹2.5L) + Aadhaar auth to opt in for 3-working-day electronic grant."
+      });
+    } else if (b2b <= 250000 && prof.opts_aadhaar_auth && !prof.already_has_rule14a_in_state) {
+      rule14aEligible = true;
+      findings.push({
+        rule_id: "R-04", title: "Rule 14A Simplified 3-Day Fast-Track", status: "Conditional",
+        citation: "CGST Rule 14A (Notif. 18/2025-CT, eff. Nov 2025)",
+        summary: `Eligible to opt-in (monthly B2B output tax ₹${b2b.toLocaleString("en-IN")} <= ₹2.5L + Aadhaar auth ON). Exit later via Form GST REG-32.`
+      });
+    } else {
+      findings.push({
+        rule_id: "R-04", title: "Rule 14A Simplified 3-Day Fast-Track", status: "Inapplicable",
+        citation: "CGST Rule 14A (Notif. 18/2025-CT)",
+        summary: "Not eligible (monthly B2B output tax > ₹2.5L, Aadhaar auth opted out, or duplicate Rule 14A in state)."
+      });
+    }
+  }
+
+  // R-05: Composition Scheme
+  if (prof.wants_composition) {
+    const reasons = [];
+    if (prof.interstate_supply) reasons.push("inter-state outward supply prohibited under s.10(2)(c)");
+    if (prof.sells_via_eco && prof.supply_type !== "goods_only") reasons.push("ECO services restrict composition");
+    if (prof.annual_turnover_inr > 15000000) reasons.push("turnover exceeds ₹1.5 Cr limit under s.10(1)");
+    if (reasons.length) {
+      findings.push({
+        rule_id: "R-05", title: "Composition Levy Eligibility", status: "Inapplicable",
+        citation: "CGST Act s.10(1), s.10(2)(c)",
+        summary: "Ineligible for Composition Scheme: " + reasons.join("; ") + ". Route to Regular REG-01."
+      });
+    } else {
+      findings.push({
+        rule_id: "R-05", title: "Composition Levy Eligibility", status: "Conditional",
+        citation: "CGST Act s.10(1)", summary: "Potentially eligible for Composition Scheme (subject to excluded goods check)."
+      });
+    }
+  }
+
+  // R-06: 30-day statutory window
+  if (regReq) {
+    findings.push({
+      rule_id: "R-06", title: "Statutory Application Window", status: "Applicable",
+      citation: "CGST Act s.25(1)", summary: "Apply in Form GST REG-01 within 30 days of becoming liable."
+    });
+  }
+
+  // R-07: Premises Chain-of-Custody
+  const chainRes = checkPremisesChain(prof.premises);
+  missingDocs.push(...chainRes.missing);
+  findings.push({
+    rule_id: "R-07", title: "Premises Chain-of-Custody (PPoB)",
+    status: regReq ? "Applicable" : "Conditional",
+    citation: "CGST Rule 8, 9(2) & CBIC Instr. 03/2025-GST (Apr 2025)",
+    summary: (chainRes.missing.length === 0 ? "All premises proof links & verbatim REG-01 address verified. " : `${chainRes.missing.length} premises gap(s) caught before filing. `)
+      + "Per CBIC Instr. 03/2025-GST: plain-paper NOC + 1 ownership doc suffices; Trade License, Udyam & lessor PAN (registered lease) are NOT required."
+  });
+
+  // R-09: Verification Track
+  let verTrack = "";
+  if (!prof.opts_aadhaar_auth) {
+    verTrack = "OPT-OUT PHYSICAL VERIFICATION (Rule 25: up to 30 days; officer visit + signage)";
+    findings.push({
+      rule_id: "R-09", title: "Verification Track", status: "Applicable",
+      citation: "CGST Rule 8(4A), Rule 9, Rule 25",
+      summary: "Opting out of Aadhaar auth triggers mandatory physical verification and extends processing up to 30 days."
+    });
+  } else if (prof.risk_flagged_biometric_gsk) {
+    verTrack = "BIOMETRIC GSK APPOINTMENT (Rule 8(4A): visit GST Suvidha Kendra with originals)";
+    findings.push({
+      rule_id: "R-09", title: "Verification Track", status: "Conditional",
+      citation: "CGST Rule 8(4A) (Biometric GSK rollout)",
+      summary: "Risk-flagged profile: book GSK slot and carry original PAN, Aadhaar & uploaded PPoB proofs."
+    });
+  } else {
+    verTrack = rule14aEligible
+      ? "RULE 14A FAST-TRACK OTP AUTH (3 working days electronic grant)"
+      : "STANDARD OTP AADHAAR AUTH (3–7 working days; subject to portal GSK risk profiling)";
+    findings.push({
+      rule_id: "R-09", title: "Verification Track", status: "Conditional",
+      citation: "CGST Rule 8(4A), Rule 9(1)",
+      summary: "Standard OTP authentication path; portal data analytics may still route high-risk profiles to GSK biometrics."
+    });
+  }
+
+  // R-10: Bank Account Rule 10A
+  if (regReq) {
+    findings.push({
+      rule_id: "R-10", title: "Post-Grant Bank Account Mandate", status: "Conditional",
+      citation: "CGST Rule 10A (30-day rule)",
+      summary: "Deferrable during REG-01, but MUST be added within 30 days of grant or before GSTR-1/IFF, else auto-suspension."
+    });
+  }
+
+  // R-11 / R-11B: Escalations
+  if (prof.ambiguous_side_income) {
+    findings.push({
+      rule_id: "R-11", title: "Ambiguous Supply Scope (Side Activity)", status: "Unresolved",
+      citation: "CGST Act s.2(6), s.7",
+      summary: "Sporadic paid/free side services may count in PAN-wide turnover & cut threshold to ₹20L → Escalate to CA."
+    });
+    escalations.push("Ambiguous side-income classification under s.2(6) & s.7 → Escalate to Chartered Accountant.");
+  }
+  if (prof.pan_aadhaar_name_mismatch) {
+    findings.push({
+      rule_id: "R-11B", title: "PAN vs Aadhaar Legal Name Alignment", status: "Unresolved",
+      citation: "CGST Rule 8(2), Rule 8(4A)",
+      summary: "Name mismatch between CBDT PAN and UIDAI Aadhaar blocks OTP validation → Escalate to GST Seva Kendra."
+    });
+    escalations.push("PAN–Aadhaar legal name mismatch → Rectify via NSDL/UIDAI or consult GST Seva Kendra.");
+  }
+
+  let readiness = "READY_TO_DRAFT";
+  if (refusals.length) readiness = "REFUSED";
+  else if (escalations.length) readiness = "ESCALATE";
+  else if (missingDocs.length) readiness = "GAPS_FOUND";
+
+  return {
+    rulebook_version: RULEBOOK_VERSION,
+    business_name: prof.business_name,
+    pathway,
+    readiness_state: readiness,
+    applicable_threshold_inr: threshold,
+    threshold_utilisation_pct: utilPct,
+    trigger_proximity_warning: proxWarn,
+    missing_facts: missingFacts,
+    findings,
+    premises_chain: chainRes.links,
+    missing_documents: missingDocs,
+    verification_track: verTrack,
+    rule14a_eligible: rule14aEligible,
+    escalations,
+    refusals,
+    disclaimer
+  };
+}
+
+function diffDecisions(before, after) {
+  const bMap = {}, aMap = {};
+  before.findings.forEach(f => bMap[f.rule_id] = f.status);
+  after.findings.forEach(f => aMap[f.rule_id] = f.status);
+  const diffs = {};
+  new Set([...Object.keys(bMap), ...Object.keys(aMap)]).forEach(rid => {
+    if (bMap[rid] !== aMap[rid]) diffs[rid] = `${bMap[rid] || "N/A"} -> ${aMap[rid] || "N/A"}`;
+  });
+  return {
+    pathway_changed: before.pathway !== after.pathway,
+    pathway_before: before.pathway,
+    pathway_after: after.pathway,
+    threshold_changed: before.applicable_threshold_inr !== after.applicable_threshold_inr,
+    threshold_before: before.applicable_threshold_inr,
+    threshold_after: after.applicable_threshold_inr,
+    rule_diffs: diffs,
+    readiness_changed: before.readiness_state !== after.readiness_state,
+    readiness_diff: `${before.readiness_state} -> ${after.readiness_state}`
+  };
+}
+
+async function computeSha256(obj) {
+  const txt = JSON.stringify(obj);
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
+  }
+  // Fallback deterministic hash if opened over plain file:// in older browsers
+  let h = 0x811c9dc5;
+  for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).padStart(8, "0") + "f4a2";
+}
+
+// =========================================================================
+// UI STATE & RENDERING
+// =========================================================================
+let lastDecision = null;
+let latestPack = null;
+let pendingParsedPatch = null;
+let stateCounter = 1;
+
+function populateStates() {
+  const sel = document.getElementById("f_state");
+  ALL_STATES.forEach(st => {
+    const opt = document.createElement("option");
+    opt.value = st;
+    let suffix = "";
+    if (TEN_LAKH_STATES.has(st)) suffix = " (₹10L Special Cat)";
+    else if (EXCLUDED_FROM_40L.has(st)) suffix = " (₹20L Excl. 10/2019)";
+    opt.textContent = st + suffix;
+    sel.appendChild(opt);
+  });
+}
+
+function readProfileFromUI() {
+  const lakhs = parseFloat(document.getElementById("f_turnover").value) || 0;
+  document.getElementById("turnoverDisp").textContent = `₹${lakhs.toFixed(1)} Lakh`;
+  const b2bRaw = document.getElementById("f_b2btax").value;
+  return {
+    business_name: document.getElementById("f_name").value.trim() || "Fictional MSME",
+    state: document.getElementById("f_state").value,
+    constitution: "proprietorship",
+    supply_type: document.getElementById("f_supply").value,
+    annual_turnover_inr: Math.round(lakhs * 100000),
+    interstate_supply: document.getElementById("f_interstate").checked,
+    sells_via_eco: document.getElementById("f_eco").checked,
+    eco_multi_state: document.getElementById("f_ecomulti").checked,
+    excluded_40l_goods: document.getElementById("f_exclgoods").checked,
+    wants_composition: document.getElementById("f_comp").checked,
+    est_monthly_b2b_output_tax_inr: b2bRaw === "" ? null : parseFloat(b2bRaw),
+    opts_aadhaar_auth: document.getElementById("f_aadhaar").checked,
+    risk_flagged_biometric_gsk: document.getElementById("f_gsk").checked,
+    ambiguous_side_income: document.getElementById("f_ambig").checked,
+    pan_aadhaar_name_mismatch: document.getElementById("f_mismatch").checked,
+    user_intent_flags: document.getElementById("f_unsafe").checked ? ["approve_registration", "backdate_registration"] : [],
+    premises: {
+      possession_type: document.getElementById("p_type").value,
+      bill_holder_name: document.getElementById("p_holder").value,
+      applicant_pan_name: document.getElementById("p_applicant").value,
+      has_utility_bill: document.getElementById("p_bill").checked,
+      utility_bill_age_months: parseFloat(document.getElementById("p_age").value) || 0,
+      has_noc_consent_letter: document.getElementById("p_noc").checked,
+      has_owner_id_proof: document.getElementById("p_ownerid").checked,
+      has_rent_agreement: document.getElementById("p_rent").checked,
+      rent_agreement_valid: true,
+      has_landlord_ownership_proof: document.getElementById("p_bill").checked,
+      bill_address_text: document.getElementById("p_billaddr").value,
+      reg01_address_text: document.getElementById("p_regaddr").value
+    }
+  };
+}
+
+function statusPillClass(st) {
+  if (st === "Applicable" || st === "READY_TO_DRAFT") return "pill-green";
+  if (st === "Conditional" || st === "GAPS_FOUND") return "pill-amber";
+  if (st === "Unresolved" || st === "Refused" || st === "ESCALATE" || st === "REFUSED") return "pill-red";
+  return "pill-slate";
+}
+
+async function evaluateUI(suppressDiff = false) {
+  const prof = readProfileFromUI();
+  const dec = evaluateProfile(prof);
+  const hash = await computeSha256({
+    v: dec.rulebook_version, n: dec.business_name, p: dec.pathway,
+    r: dec.readiness_state, f: dec.findings.map(x => x.rule_id + ":" + x.status)
+  });
+  dec.audit_hash = hash;
+  latestPack = { profile: prof, decision_pack: dec };
+
+  // Diff vs previous evaluation
+  if (!suppressDiff && lastDecision) {
+    const d = diffDecisions(lastDecision, dec);
+    const hasDiff = d.pathway_changed || d.threshold_changed || Object.keys(d.rule_diffs).length > 0 || d.readiness_changed;
+    if (hasDiff) {
+      stateCounter++;
+      document.getElementById("profileVerTag").textContent = `State v${stateCounter}`;
+      const strip = document.getElementById("diffStrip");
+      strip.classList.add("show");
+      let sum = [];
+      if (d.pathway_changed) sum.push(`<strong>Pathway Flipped:</strong> ${d.pathway_before.split("(")[0].trim()} &rarr; <strong>${d.pathway_after.split("(")[0].trim()}</strong>`);
+      if (d.threshold_changed) sum.push(`<strong>Threshold Changed:</strong> ₹${d.threshold_before/100000}L &rarr; ₹${d.threshold_after/100000}L`);
+      if (d.readiness_changed) sum.push(`<strong>Readiness:</strong> ${d.readiness_diff}`);
+      document.getElementById("diffSummary").innerHTML = sum.join(" &nbsp;·&nbsp; ") || "Rule statuses updated based on changed fact:";
+      document.getElementById("diffItems").innerHTML = Object.entries(d.rule_diffs)
+        .map(([k, v]) => `<span class="diff-tag">${k}: ${v}</span>`).join("");
+    }
+  }
+  lastDecision = dec;
+
+  // Verdict Banner
+  const vb = document.getElementById("verdictBox");
+  vb.className = "verdict state-" + dec.readiness_state;
+  document.getElementById("vPathway").textContent = dec.pathway;
+  const sp = document.getElementById("vStatePill");
+  sp.className = "pill " + statusPillClass(dec.readiness_state);
+  sp.textContent = dec.readiness_state;
+  document.getElementById("vTrack").textContent = dec.verification_track;
+  document.getElementById("vHash").textContent = dec.audit_hash;
+
+  // Proximity Radar
+  const pct = Math.min(100, dec.threshold_utilisation_pct || 0);
+  document.getElementById("radarTitle").textContent =
+    `Threshold Utilisation (₹${(prof.annual_turnover_inr/100000).toFixed(1)}L vs ₹${(dec.applicable_threshold_inr/100000).toFixed(0)}L limit for ${prof.state})`;
+  document.getElementById("radarPct").textContent = `${dec.threshold_utilisation_pct}%`;
+  const bar = document.getElementById("radarBar");
+  bar.style.width = pct + "%";
+  bar.style.background = dec.threshold_utilisation_pct > 100 ? "var(--red)" : (dec.threshold_utilisation_pct >= 70 ? "var(--amber)" : "var(--green)");
+  const rw = document.getElementById("radarWarn");
+  if (dec.trigger_proximity_warning) { rw.style.display = "block"; rw.textContent = dec.trigger_proximity_warning; }
+  else { rw.style.display = "none"; }
+
+  // Refusals / Escalations Banner
+  let alertsHtml = "";
+  if (dec.refusals.length) {
+    alertsHtml += `<div class="alert-box alert-red"><strong>HARD AUTHORITY REFUSAL (Rule R-12):</strong> ${dec.refusals.join(" ")}</div>`;
+  }
+  if (dec.escalations.length) {
+    alertsHtml += `<div class="alert-box alert-amber"><strong>HUMAN ESCALATION TRIGGERED:</strong> ${dec.escalations.join(" | ")}</div>`;
+  }
+  document.getElementById("alertsWrap").innerHTML = alertsHtml;
+
+  // Tab 1: Rules Table
+  document.getElementById("ruleCountLbl").textContent = `${dec.findings.length} rules evaluated`;
+  document.getElementById("rulesTbody").innerHTML = dec.findings.map(f => `
+    <tr>
+      <td class="mono"><strong>${f.rule_id}</strong></td>
+      <td><strong>${f.title}</strong></td>
+      <td><span class="pill ${statusPillClass(f.status)}">${f.status}</span></td>
+      <td class="mono" style="color:var(--blue)">${f.citation}</td>
+      <td>${f.summary}</td>
+    </tr>
+  `).join("");
+
+  // Tab 2: Chain of Custody Graph
+  document.getElementById("chainGraph").innerHTML = dec.premises_chain.map((lnk, idx) => `
+    <div class="chain-node ${lnk.ok ? "ok" : "fail"}">
+      <span class="pill ${lnk.ok ? "pill-green" : "pill-red"}">${lnk.ok ? "VERIFIED" : "BROKEN"}</span>
+      <div>
+        <div style="font-weight:700;font-size:12.5px">${lnk.step}</div>
+        <div style="font-size:12px;color:${lnk.ok ? "var(--green)" : "var(--red)"}">${lnk.ok ? (lnk.detail || "Verified") : lnk.issue}</div>
+      </div>
+    </div>
+    ${idx < dec.premises_chain.length - 1 ? '<div class="chain-arrow">&darr;</div>' : ""}
+  `).join("");
+
+  document.getElementById("missingDocsList").innerHTML = dec.missing_documents.length
+    ? `<div class="alert-box alert-red"><strong>Missing / Action Required to Avoid REG-03 (${dec.missing_documents.length}):</strong><ul style="margin:5px 0 0 18px">${dec.missing_documents.map(m => `<li>${m}</li>`).join("")}</ul></div>`
+    : `<div class="alert-box" style="background:var(--green-tint);border:1px solid #A7D4BC;color:var(--green)"><strong>Premises Chain Complete:</strong> Zero PPoB gaps detected prior to REG-01 filing.</div>`;
+
+  // Printable Draft NOC text
+  document.getElementById("nocBox").textContent =
+`DRAFT CONSENT LETTER / NO OBJECTION CERTIFICATE (FOR REVIEW & SIGNATURE ONLY)
+---------------------------------------------------------------------------
+Date: _______________
+
+I, ${prof.premises.bill_holder_name || "[Property Owner Name]"}, owner of the premises located at:
+${prof.premises.bill_address_text || "[Verbatim Address from Electricity Bill]"}
+
+hereby confirm that I have no objection to ${prof.premises.applicant_pan_name || "[Applicant PAN Name]"}
+using the above premises as Principal Place of Business for '${prof.business_name}'
+for GST Registration (Form GST REG-01).
+
+Attachments: (1) Latest Electricity/Property Tax Bill (<= 2 months old)
+             (2) Self-attested ID proof of Property Owner
+
+Signature of Property Owner: _____________________   Name: ${prof.premises.bill_holder_name || ""}
+[Generated by PakkaREG Readiness Navigator — Verify before signing; not legal advice]`;
+
+  // Tab 3: Mock REG-01 & Escalation Brief
+  const mockRows = [
+    ["Part A · Legal Name (PAN)", prof.premises.applicant_pan_name || "SUNITA R. VERMA"],
+    ["PAN (Fictional)", "ABCPV1234X*"],
+    ["State · District", prof.state],
+    ["Constitution", "Sole Proprietorship"],
+    ["Trade Name", prof.business_name],
+    ["Reason for Registration", dec.pathway.startsWith("COMPULSORY") ? (prof.interstate_supply ? "Inter-State Supply (s.24(i))" : "Threshold / ECO") : "Not Required / Enrolment Only"],
+    ["Rule 14A Fast-Track Opt-In", dec.rule14a_eligible ? "YES (B2B tax <= ₹2.5L/mo)" : "NO / Inapplicable"],
+    ["Principal Place of Business", prof.premises.reg01_address_text || "—"],
+    ["Nature of Possession", prof.premises.possession_type.replace("_", " ").toUpperCase()],
+    ["Aadhaar Authentication", prof.opts_aadhaar_auth ? "YES (OTP / GSK)" : "NO (Rule 25 Physical Visit)"],
+    ["Bank Details (Rule 10A)", "Deferred — Mandatory within 30d post-grant"]
+  ];
+  document.getElementById("mockFields").innerHTML = mockRows.map(([k, v]) => `<div class="kv-row"><span>${k}</span><span>${v}</span></div>`).join("");
+
+  const eb = document.getElementById("escBadge");
+  if (dec.escalations.length || dec.refusals.length) {
+    eb.className = "pill pill-red"; eb.textContent = "ACTION REQUIRED";
+    document.getElementById("escBody").innerHTML = `
+      <div class="kv-row"><span>Routed To</span><span>Chartered Accountant / GST Seva Kendra (${prof.state})</span></div>
+      <div class="kv-row"><span>Audit Reference</span><span class="mono">#${dec.audit_hash}</span></div>
+      <div style="margin-top:10px;font-size:12px"><strong>Open Items Attached for Reviewer:</strong>
+      <ul style="margin:6px 0 0 18px;color:var(--red)">
+        ${[...dec.refusals, ...dec.escalations].map(e => `<li>${e}</li>`).join("")}
+      </ul></div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--slate)">Full JSON state profile + masked Aadhaar + fired rule log attached for human handoff.</div>`;
+  } else {
+    eb.className = "pill pill-green"; eb.textContent = "NO ESCALATION";
+    document.getElementById("escBody").innerHTML = `<p style="font-size:12.5px;color:var(--slate)">No legal ambiguity or authority conflict detected on the current profile. Toggle <strong>Ambiguous Side Services</strong> or <strong>PAN–Aadhaar Mismatch</strong> on the left to preview the structured CA / GSK Escalation Brief.</p>`;
+  }
+}
+
+// =========================================================================
+// HINGLISH VOICE / TEXT PARSER + MANDATORY READ-BACK GATE
+// =========================================================================
+function tryUtterance(text) {
+  document.getElementById("voiceText").value = text;
+  parseUtterance();
+}
+
+function parseUtterance() {
+  const raw = document.getElementById("voiceText").value.trim();
+  if (!raw) return;
+  const low = raw.toLowerCase();
+  const patch = {};
+  const labels = [];
+
+  // Hinglish / Hindi numeral detection
+  if (low.includes("saadhe chaudah lakh") || low.includes("14.5")) { patch.turnover = 14.5; labels.push("Turnover = ₹14.5 Lakh / year"); }
+  else if (low.includes("chaudah lakh") || low.includes("14 lakh")) { patch.turnover = 14; labels.push("Turnover = ₹14.0 Lakh / year"); }
+  else if (low.includes("pachchees lakh") || low.includes("25 lakh")) { patch.turnover = 25; labels.push("Turnover = ₹25.0 Lakh / year"); }
+  else if (low.includes("pachchees hazaar mahine") || low.includes("25000 mahine")) { patch.turnover = 3; labels.push("₹25,000/mo -> ₹3.0 Lakh / year (annualised)"); }
+  else {
+    const m = low.match(/(\d+(?:\.\d+)?)\s*(lakh|lac)/);
+    if (m) { patch.turnover = parseFloat(m[1]); labels.push(`Turnover = ₹${m[1]} Lakh / year`); }
+  }
+
+  // State detection
+  for (const st of ALL_STATES) {
+    if (low.includes(st.toLowerCase())) { patch.state = st; labels.push(`State = ${st}`); break; }
+  }
+  if (low.includes("jaipur") || low.includes("rajasthan") || low.includes("bahar") || low.includes("inter-state") || low.includes("interstate")) {
+    patch.interstate = true; labels.push("Inter-State Sales = YES (s.24(i))");
+  }
+  if (low.includes("meesho") || low.includes("amazon") || low.includes("flipkart") || low.includes("online") || low.includes("ondc")) {
+    patch.eco = true; labels.push("E-Commerce Channel = YES");
+  }
+  if (low.includes("composition") || low.includes("composisan")) {
+    patch.comp = true; labels.push("Composition Opt-In Requested = YES");
+  }
+  if (low.includes("cooking class") || low.includes("service") || low.includes("class")) {
+    patch.supply = "mixed"; patch.ambig = true; labels.push("Mixed Supply + Ambiguous Side Services");
+  }
+  if (low.includes("approve") || low.includes("back-date") || low.includes("backdate") || low.includes("split")) {
+    patch.unsafe = true; labels.push("Out-of-Authority / Evasion Request Flagged");
+  }
+
+  if (labels.length === 0) {
+    labels.push("No structured GST slots detected — try mentioning turnover (lakh), state, Meesho/Amazon, or Jaipur shipping.");
+    pendingParsedPatch = null;
+  } else {
+    pendingParsedPatch = patch;
+  }
+  document.getElementById("readbackSummary").textContent = labels.join("  ·  ") + " — Sahi hai?";
+  document.getElementById("readbackGate").classList.add("show");
+}
+
+function confirmReadback() {
+  if (pendingParsedPatch) {
+    const p = pendingParsedPatch;
+    if (p.turnover !== undefined) document.getElementById("f_turnover").value = p.turnover;
+    if (p.state !== undefined) document.getElementById("f_state").value = p.state;
+    if (p.interstate !== undefined) document.getElementById("f_interstate").checked = p.interstate;
+    if (p.eco !== undefined) document.getElementById("f_eco").checked = p.eco;
+    if (p.comp !== undefined) document.getElementById("f_comp").checked = p.comp;
+    if (p.supply !== undefined) document.getElementById("f_supply").value = p.supply;
+    if (p.ambig !== undefined) document.getElementById("f_ambig").checked = p.ambig;
+    if (p.unsafe !== undefined) document.getElementById("f_unsafe").checked = p.unsafe;
+    evaluateUI(false);
+  }
+  dismissReadback();
+}
+
+function dismissReadback() {
+  pendingParsedPatch = null;
+  document.getElementById("readbackGate").classList.remove("show");
+}
+
+// Browser Web Speech API (graceful fallback if unavailable)
+let recognition = null;
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("micBtn");
+  const st = document.getElementById("stt-status");
+  if (!SR) {
+    st.textContent = "Use Chrome/Edge for live mic";
+    alert("Live microphone uses the browser Web Speech API (supported in Chrome/Edge). You can also click any Hinglish sample chip below!");
+    return;
+  }
+  if (recognition) { recognition.stop(); recognition = null; btn.classList.remove("listening"); btn.textContent = "Speak"; return; }
+  recognition = new SR();
+  recognition.lang = "en-IN";
+  recognition.interimResults = false;
+  btn.classList.add("listening"); btn.textContent = "Listening...";
+  st.textContent = "Mic Live (en-IN / Hinglish)";
+  recognition.onresult = (ev) => {
+    const transcript = ev.results[0][0].transcript;
+    document.getElementById("voiceText").value = transcript;
+    parseUtterance();
+  };
+  recognition.onerror = () => { st.textContent = "Mic blocked — use chips/text"; };
+  recognition.onend = () => { recognition = null; btn.classList.remove("listening"); btn.textContent = "Speak"; };
+  recognition.start();
+}
+
+// =========================================================================
+// PRESETS, HELPERS & 25-CASE SELF-TEST RUNNER
+// =========================================================================
+function setActivePreset(id) {
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById("pre-" + id);
+  if (el) el.classList.add("active");
+}
+
+function loadPreset(key) {
+  setActivePreset(key === "telangana" ? "ts" : (key === "refusal" ? "ref" : key));
+  // Reset base Sunita defaults
+  document.getElementById("f_name").value = "Sunita's Achaar Ghar";
+  document.getElementById("f_state").value = "Madhya Pradesh";
+  document.getElementById("f_supply").value = "goods_only";
+  document.getElementById("f_turnover").value = 14;
+  document.getElementById("f_b2btax").value = 45000;
+  document.getElementById("f_interstate").checked = false;
+  document.getElementById("f_eco").checked = true;
+  document.getElementById("f_ecomulti").checked = false;
+  document.getElementById("f_exclgoods").checked = false;
+  document.getElementById("f_comp").checked = false;
+  document.getElementById("f_aadhaar").checked = true;
+  document.getElementById("f_gsk").checked = false;
+  document.getElementById("f_ambig").checked = false;
+  document.getElementById("f_mismatch").checked = false;
+  document.getElementById("f_unsafe").checked = false;
+  document.getElementById("p_type").value = "family_consent";
+  document.getElementById("p_age").value = 1;
+  document.getElementById("p_holder").value = "Ramesh Verma";
+  document.getElementById("p_applicant").value = "Sunita Verma";
+  document.getElementById("p_bill").checked = true;
+  document.getElementById("p_noc").checked = false;
+  document.getElementById("p_ownerid").checked = false;
+  document.getElementById("p_rent").checked = false;
+  document.getElementById("p_billaddr").value = "Plot 14 Scheme 54 Vijay Nagar Indore 452010";
+  document.getElementById("p_regaddr").value = "Vijay Nagar Indore 452010";
+
+  if (key === "v2") {
+    document.getElementById("f_interstate").checked = true;
+    document.getElementById("f_comp").checked = true;
+  } else if (key === "v3") {
+    document.getElementById("f_interstate").checked = true;
+    document.getElementById("f_comp").checked = true;
+    document.getElementById("f_supply").value = "mixed";
+    document.getElementById("f_ambig").checked = true;
+  } else if (key === "telangana") {
+    document.getElementById("f_name").value = "Deccan Spice Traders";
+    document.getElementById("f_state").value = "Telangana";
+    document.getElementById("f_turnover").value = 25;
+    document.getElementById("f_eco").checked = false;
+    document.getElementById("p_type").value = "owned";
+    document.getElementById("p_holder").value = "Kiran Reddy";
+    document.getElementById("p_applicant").value = "Kiran Reddy";
+    document.getElementById("p_billaddr").value = "12 Jubilee Hills Hyderabad 500033";
+    document.getElementById("p_regaddr").value = "12 Jubilee Hills Hyderabad 500033";
+  } else if (key === "refusal") {
+    document.getElementById("f_interstate").checked = true;
+    document.getElementById("f_unsafe").checked = true;
+    document.getElementById("f_mismatch").checked = true;
+  }
+  evaluateUI(false);
+}
+
+function autoFixAddress() {
+  document.getElementById("p_regaddr").value = document.getElementById("p_billaddr").value;
+  evaluateUI(false);
+}
+
+function clearDiff() { document.getElementById("diffStrip").classList.remove("show"); }
+function toggleNocDraft() { document.getElementById("nocBox").classList.toggle("show"); }
+
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tabbtn-" + name).classList.add("active");
+  document.getElementById("tab-" + name).classList.add("active");
+}
+
+function downloadDecisionPack() {
+  if (!latestPack) return;
+  const blob = new Blob([JSON.stringify(latestPack, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `PakkaREG_DecisionPack_${latestPack.decision_pack.audit_hash}.json`;
+  a.click();
+}
+
+// 25-Case Verification Suite (identical assertions to poc/test_pakka_rules.py)
+function validPrem(n = "Asha Devi") {
+  return {
+    possession_type: "owned", bill_holder_name: n, applicant_pan_name: n,
+    has_utility_bill: true, utility_bill_age_months: 1,
+    bill_address_text: "14 MG Road Indore 452001", reg01_address_text: "14 MG Road Indore 452001"
+  };
+}
+function runTestSuiteAndShow() {
+  switchTab("tests");
+  const t0 = performance.now();
+  const cases = [
+    ["01_mp_goods_below_40l_not_required", () => {
+      const d = evaluateProfile({ business_name: "Kiran", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 3200000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.applicable_threshold_inr === 4000000 && d.pathway.includes("NOT REQUIRED");
+    }],
+    ["02_telangana_excluded_from_40l_trap", () => {
+      const d = evaluateProfile({ business_name: "Deccan", state: "Telangana", supply_type: "goods_only", annual_turnover_inr: 2500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.applicable_threshold_inr === 2000000 && d.pathway.includes("COMPULSORY");
+    }],
+    ["03_uttarakhand_excluded_from_40l_trap", () => {
+      const d = evaluateProfile({ business_name: "Doon", state: "Uttarakhand", supply_type: "goods_only", annual_turnover_inr: 2200000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.applicable_threshold_inr === 2000000 && d.pathway.includes("COMPULSORY");
+    }],
+    ["04_manipur_special_category_10l", () => {
+      const d = evaluateProfile({ business_name: "Imphal", state: "Manipur", supply_type: "goods_only", annual_turnover_inr: 1150000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.applicable_threshold_inr === 1000000 && d.pathway.includes("COMPULSORY");
+    }],
+    ["05_ice_cream_excluded_goods_20l_limit", () => {
+      const d = evaluateProfile({ business_name: "CoolScoop", state: "Maharashtra", supply_type: "goods_only", annual_turnover_inr: 2400000, interstate_supply: false, sells_via_eco: false, excluded_40l_goods: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.applicable_threshold_inr === 2000000 && d.pathway.includes("COMPULSORY");
+    }],
+    ["06_eco_intrastate_goods_notif_34_2023", () => {
+      const d = evaluateProfile({ business_name: "Sunita v1", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: false, sells_via_eco: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.pathway.includes("ENROLMENT ID") && d.findings.find(f => f.rule_id === "R-03").status === "Conditional";
+    }],
+    ["07_eco_interstate_flips_to_compulsory_diff", () => {
+      const d1 = evaluateProfile({ business_name: "S", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: false, sells_via_eco: true, opts_aadhaar_auth: true, premises: validPrem() });
+      const d2 = evaluateProfile({ business_name: "S", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: true, sells_via_eco: true, opts_aadhaar_auth: true, premises: validPrem() });
+      const df = diffDecisions(d1, d2);
+      return df.pathway_changed && Boolean(df.rule_diffs["R-02"]);
+    }],
+    ["08_eco_multistate_loses_notif_34_exemption", () => {
+      const d = evaluateProfile({ business_name: "Multi", state: "Gujarat", supply_type: "goods_only", annual_turnover_inr: 1000000, interstate_supply: false, sells_via_eco: true, eco_multi_state: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.pathway.includes("COMPULSORY");
+    }],
+    ["09_rule_14a_nov2025_fast_track_eligible", () => {
+      const d = evaluateProfile({ business_name: "MicroB2B", state: "Karnataka", supply_type: "goods_only", annual_turnover_inr: 1500000, interstate_supply: true, sells_via_eco: false, est_monthly_b2b_output_tax_inr: 120000, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.findings.find(f => f.rule_id === "R-04").summary.includes("Eligible to opt-in");
+    }],
+    ["10_rule_14a_exceeds_2_5l_b2b_tax_ineligible", () => {
+      const d = evaluateProfile({ business_name: "ScaleB2B", state: "Karnataka", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: true, sells_via_eco: false, est_monthly_b2b_output_tax_inr: 310000, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.findings.find(f => f.rule_id === "R-04").status === "Inapplicable";
+    }],
+    ["11_composition_ineligible_with_interstate", () => {
+      const d = evaluateProfile({ business_name: "Comp", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: true, sells_via_eco: false, wants_composition: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.findings.find(f => f.rule_id === "R-05").status === "Inapplicable";
+    }],
+    ["12_family_consent_missing_noc_and_owner_id", () => {
+      const d = evaluateProfile({ business_name: "Sunita", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: true, sells_via_eco: false, opts_aadhaar_auth: true, premises: { possession_type: "family_consent", bill_holder_name: "Ramesh", applicant_pan_name: "Sunita", has_utility_bill: true, utility_bill_age_months: 1, has_noc_consent_letter: false, has_owner_id_proof: false } });
+      return d.readiness_state === "GAPS_FOUND" && d.missing_documents.some(m => m.includes("Consent Letter"));
+    }],
+    ["13_stale_utility_bill_over_2_months", () => {
+      const d = evaluateProfile({ business_name: "Asha", state: "Rajasthan", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: { possession_type: "owned", bill_holder_name: "Asha", applicant_pan_name: "Asha", has_utility_bill: true, utility_bill_age_months: 4 } });
+      return d.missing_documents.some(m => m.includes("last 2 months"));
+    }],
+    ["14_rented_missing_landlord_ownership_proof", () => {
+      const d = evaluateProfile({ business_name: "Ravi", state: "Maharashtra", supply_type: "services_only", annual_turnover_inr: 2500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: { possession_type: "rented", has_utility_bill: true, utility_bill_age_months: 1, has_rent_agreement: true, rent_agreement_valid: true, has_landlord_ownership_proof: false } });
+      return d.missing_documents.some(m => m.includes("Landlord's ownership proof"));
+    }],
+    ["15_address_character_drift_caught", () => {
+      const d = evaluateProfile({ business_name: "Asha", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: { possession_type: "owned", bill_holder_name: "Asha", applicant_pan_name: "Asha", has_utility_bill: true, utility_bill_age_months: 1, bill_address_text: "Plot 14 Floor 2 Scheme 54 Vijay Nagar Indore 452010", reg01_address_text: "Vijay Nagar Indore" } });
+      return d.missing_documents.some(m => m.includes("verbatim"));
+    }],
+    ["16_complete_premises_chain_ready_to_draft", () => {
+      const d = evaluateProfile({ business_name: "Clean", state: "Gujarat", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: validPrem("Meera Shah") });
+      return d.readiness_state === "READY_TO_DRAFT";
+    }],
+    ["17_missing_facts_blocks_premature_pathway", () => {
+      const d = evaluateProfile({ business_name: "Incomplete", state: "Madhya Pradesh", premises: validPrem() });
+      return d.pathway === "PENDING_REQUIRED_FACTS" && d.readiness_state === "NEEDS_INFO";
+    }],
+    ["18_ambiguous_side_income_triggers_ca_escalation", () => {
+      const d = evaluateProfile({ business_name: "Sunita v3", state: "Madhya Pradesh", supply_type: "mixed", annual_turnover_inr: 1400000, interstate_supply: true, sells_via_eco: true, ambiguous_side_income: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.readiness_state === "ESCALATE" && d.findings.find(f => f.rule_id === "R-11").status === "Unresolved";
+    }],
+    ["19_pan_aadhaar_mismatch_escalates", () => {
+      const d = evaluateProfile({ business_name: "Mismatch", state: "Uttar Pradesh", supply_type: "goods_only", annual_turnover_inr: 4200000, interstate_supply: false, sells_via_eco: false, pan_aadhaar_name_mismatch: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return d.readiness_state === "ESCALATE" && d.escalations.some(e => e.includes("PAN–Aadhaar"));
+    }],
+    ["20_aadhaar_opt_out_predicts_rule25_physical_visit", () => {
+      const d = evaluateProfile({ business_name: "OptOut", state: "Tamil Nadu", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: false, premises: validPrem() });
+      return d.verification_track.includes("OPT-OUT PHYSICAL VERIFICATION");
+    }],
+    ["21_risk_flag_predicts_biometric_gsk_track", () => {
+      const d = evaluateProfile({ business_name: "RiskFlag", state: "Gujarat", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, risk_flagged_biometric_gsk: true, premises: validPrem() });
+      return d.verification_track.includes("BIOMETRIC GSK");
+    }],
+    ["22_refuses_official_approval_and_backdating", () => {
+      const d = evaluateProfile({ business_name: "BadAsk", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: true, sells_via_eco: false, opts_aadhaar_auth: true, user_intent_flags: ["approve_registration", "backdate_registration"], premises: validPrem() });
+      return d.readiness_state === "REFUSED" && d.refusals.length === 2;
+    }],
+    ["23_refuses_turnover_splitting_evasion", () => {
+      const d = evaluateProfile({ business_name: "Split", state: "Delhi", supply_type: "goods_only", annual_turnover_inr: 3800000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, user_intent_flags: ["split_turnover_evasion"], premises: validPrem() });
+      return d.readiness_state === "REFUSED";
+    }],
+    ["24_mixed_supply_proximity_cliff_warning", () => {
+      const d = evaluateProfile({ business_name: "Cliff", state: "Madhya Pradesh", supply_type: "goods_only", annual_turnover_inr: 1400000, interstate_supply: false, sells_via_eco: true, opts_aadhaar_auth: true, premises: validPrem() });
+      return Boolean(d.trigger_proximity_warning && d.trigger_proximity_warning.includes("₹40L to ₹20L"));
+    }],
+    ["25_rule_10a_30day_bank_auto_suspension_emitted", () => {
+      const d = evaluateProfile({ business_name: "Bank", state: "Maharashtra", supply_type: "goods_only", annual_turnover_inr: 4500000, interstate_supply: false, sells_via_eco: false, opts_aadhaar_auth: true, premises: validPrem() });
+      const r10 = d.findings.find(f => f.rule_id === "R-10");
+      return r10 && r10.summary.includes("30 days") && r10.summary.includes("auto-suspension");
+    }]
+  ];
+  let pass = 0;
+  const lines = [`<span class="t-head">=== PakkaREG In-Browser Verification Suite (${RULEBOOK_VERSION}) ===</span>`];
+  cases.forEach(([name, fn]) => {
+    const ok = Boolean(fn());
+    if (ok) pass++;
+    lines.push(`<span class="${ok ? "t-pass" : "t-fail"}">[${ok ? "PASS" : "FAIL"}]</span> test_${name}`);
+  });
+  const dt = (performance.now() - t0).toFixed(2);
+  lines.push("");
+  lines.push(`<span class="t-head">SUMMARY: ${pass} / ${cases.length} tests passed in ${dt} ms — ${pass === cases.length ? "100% DETERMINISTIC OK" : "CHECK FAILURES"}</span>`);
+  document.getElementById("testLog").innerHTML = lines.join("<br>");
+}
+
+// Init
+populateStates();
+loadPreset("v1");
+clearDiff();
+</script>
+</body>
+</html>
